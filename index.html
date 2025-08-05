@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computing Test - Passaporte Edu</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .quiz-option:hover {
+            background-color: #f0f9ff; /* light blue on hover */
+        }
+        .quiz-option input:checked + label {
+            border-color: #2563eb; /* blue border when selected */
+            background-color: #dbeafe;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-blue-700">Passaporte Edu</h1>
+            <h2 class="text-xl sm:text-2xl font-semibold mt-2">Computing Test</h2>
+        </header>
+
+        <!-- Student Name Input -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <label for="student-name" class="block text-lg font-medium mb-2">Student's Name:</label>
+            <input type="text" id="student-name" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Type your full name">
+        </div>
+
+        <!-- Quiz Form -->
+        <form id="quiz-form">
+            <div class="space-y-6">
+                <!-- Question 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">1. Which device is used to move the cursor on the screen?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q1a" name="q1" value="a" class="hidden"><label for="q1a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) Keyboard</label></div>
+                        <div class="quiz-option"><input type="radio" id="q1b" name="q1" value="b" class="hidden"><label for="q1b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) Mouse</label></div>
+                        <div class="quiz-option"><input type="radio" id="q1c" name="q1" value="c" class="hidden"><label for="q1c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Monitor</label></div>
+                        <div class="quiz-option"><input type="radio" id="q1d" name="q1" value="d" class="hidden"><label for="q1d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Printer</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">2. Which of the following is an output device?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q2a" name="q2" value="a" class="hidden"><label for="q2a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) Scanner</label></div>
+                        <div class="quiz-option"><input type="radio" id="q2b" name="q2" value="b" class="hidden"><label for="q2b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) Keyboard</label></div>
+                        <div class="quiz-option"><input type="radio" id="q2c" name="q2" value="c" class="hidden"><label for="q2c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Printer</label></div>
+                        <div class="quiz-option"><input type="radio" id="q2d" name="q2" value="d" class="hidden"><label for="q2d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Microphone</label></div>
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">3. Which icon is used to make the text bold?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q3a" name="q3" value="a" class="hidden"><label for="q3a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition font-italic">a) I</label></div>
+                        <div class="quiz-option"><input type="radio" id="q3b" name="q3" value="b" class="hidden"><label for="q3b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition font-bold">b) B</label></div>
+                        <div class="quiz-option"><input type="radio" id="q3c" name="q3" value="c" class="hidden"><label for="q3c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition underline">c) U</label></div>
+                        <div class="quiz-option"><input type="radio" id="q3d" name="q3" value="d" class="hidden"><label for="q3d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) A</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">4. Which feature allows you to check spelling mistakes in a document?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q4a" name="q4" value="a" class="hidden"><label for="q4a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) Spell Check</label></div>
+                        <div class="quiz-option"><input type="radio" id="q4b" name="q4" value="b" class="hidden"><label for="q4b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) Word Count</label></div>
+                        <div class="quiz-option"><input type="radio" id="q4c" name="q4" value="c" class="hidden"><label for="q4c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Zoom</label></div>
+                        <div class="quiz-option"><input type="radio" id="q4d" name="q4" value="d" class="hidden"><label for="q4d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Page Layout</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">5. Which symbol is always used first when writing a formula in Excel?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q5a" name="q5" value="a" class="hidden"><label for="q5a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) =</label></div>
+                        <div class="quiz-option"><input type="radio" id="q5b" name="q5" value="b" class="hidden"><label for="q5b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) +</label></div>
+                        <div class="quiz-option"><input type="radio" id="q5c" name="q5" value="c" class="hidden"><label for="q5c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) *</label></div>
+                        <div class="quiz-option"><input type="radio" id="q5d" name="q5" value="d" class="hidden"><label for="q5d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) #</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">6. Which function is used to calculate the sum of numbers in a range?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q6a" name="q6" value="a" class="hidden"><label for="q6a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) =ADD()</label></div>
+                        <div class="quiz-option"><input type="radio" id="q6b" name="q6" value="b" class="hidden"><label for="q6b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) =TOTAL()</label></div>
+                        <div class="quiz-option"><input type="radio" id="q6c" name="q6" value="c" class="hidden"><label for="q6c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) =SUM()</label></div>
+                        <div class="quiz-option"><input type="radio" id="q6d" name="q6" value="d" class="hidden"><label for="q6d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) =COUNT()</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">7. What is the intersection of a row and a column in Excel called?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q7a" name="q7" value="a" class="hidden"><label for="q7a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) Table</label></div>
+                        <div class="quiz-option"><input type="radio" id="q7b" name="q7" value="b" class="hidden"><label for="q7b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) Box</label></div>
+                        <div class="quiz-option"><input type="radio" id="q7c" name="q7" value="c" class="hidden"><label for="q7c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Cell</label></div>
+                        <div class="quiz-option"><input type="radio" id="q7d" name="q7" value="d" class="hidden"><label for="q7d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Sheet</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">8. Which file extension is used to save a PowerPoint presentation?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q8a" name="q8" value="a" class="hidden"><label for="q8a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) .docx</label></div>
+                        <div class="quiz-option"><input type="radio" id="q8b" name="q8" value="b" class="hidden"><label for="q8b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) .pptx</label></div>
+                        <div class="quiz-option"><input type="radio" id="q8c" name="q8" value="c" class="hidden"><label for="q8c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) .xlsx</label></div>
+                        <div class="quiz-option"><input type="radio" id="q8d" name="q8" value="d" class="hidden"><label for="q8d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) .jpg</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">9. Which feature allows you to add movement to text or objects on a slide?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q9a" name="q9" value="a" class="hidden"><label for="q9a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) Transition</label></div>
+                        <div class="quiz-option"><input type="radio" id="q9b" name="q9" value="b" class="hidden"><label for="q9b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) Animation</label></div>
+                        <div class="quiz-option"><input type="radio" id="q9c" name="q9" value="c" class="hidden"><label for="q9c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Slide Show</label></div>
+                        <div class="quiz-option"><input type="radio" id="q9d" name="q9" value="d" class="hidden"><label for="q9d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Slide Layout</label></div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-lg font-medium mb-4">10. Which shortcut key starts a slide show from the beginning?</p>
+                    <div class="space-y-3">
+                        <div class="quiz-option"><input type="radio" id="q10a" name="q10" value="a" class="hidden"><label for="q10a" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">a) F2</label></div>
+                        <div class="quiz-option"><input type="radio" id="q10b" name="q10" value="b" class="hidden"><label for="q10b" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">b) F5</label></div>
+                        <div class="quiz-option"><input type="radio" id="q10c" name="q10" value="c" class="hidden"><label for="q10c" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">c) Ctrl + P</label></div>
+                        <div class="quiz-option"><input type="radio" id="q10d" name="q10" value="d" class="hidden"><label for="q10d" class="block w-full p-3 border-2 border-gray-200 rounded-md cursor-pointer transition">d) Shift + F5</label></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full mt-8 bg-blue-600 text-white text-xl font-bold py-4 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-lg">
+                Finish Test
+            </button>
+        </form>
+
+        <!-- Result Section -->
+        <div id="result-container" class="hidden mt-8 text-center bg-white p-8 rounded-lg shadow-lg">
+            <h3 class="text-2xl font-bold mb-4" id="result-title"></h3>
+            <p class="text-5xl font-bold mb-2" id="result-score"></p>
+            <p class="text-lg text-gray-600 mb-6" id="result-message"></p>
+            <button id="pdf-button" class="bg-green-600 text-white text-lg font-bold py-3 px-8 rounded-lg hover:bg-green-700 transition-colors duration-300 shadow-md">
+                Generate PDF
+            </button>
+        </div>
+        
+        <!-- Custom Modal for Alerts -->
+        <div id="alert-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white p-8 rounded-lg shadow-2xl max-w-sm text-center">
+                <p id="alert-message" class="text-lg mb-6"></p>
+                <button id="close-modal-btn" class="bg-red-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-600">
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Make jsPDF available globally
+        window.jsPDF = window.jspdf.jsPDF;
+
+        // DOM Elements
+        const quizForm = document.getElementById('quiz-form');
+        const studentNameInput = document.getElementById('student-name');
+        const resultContainer = document.getElementById('result-container');
+        const resultTitle = document.getElementById('result-title');
+        const resultScore = document.getElementById('result-score');
+        const resultMessage = document.getElementById('result-message');
+        const pdfButton = document.getElementById('pdf-button');
+        const alertModal = document.getElementById('alert-modal');
+        const alertMessage = document.getElementById('alert-message');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Correct answers for the 10 questions
+        const correctAnswers = ['b', 'c', 'b', 'a', 'a', 'c', 'c', 'b', 'b', 'b'];
+        const totalQuestions = 10;
+        let studentName = '';
+        let finalScore = 0;
+
+        // Custom alert function
+        function showAlert(message) {
+            alertMessage.textContent = message;
+            alertModal.classList.remove('hidden');
+        }
+
+        closeModalBtn.addEventListener('click', () => {
+            alertModal.classList.add('hidden');
+        });
+
+        // Event listener for form submission
+        quizForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            studentName = studentNameInput.value.trim();
+            if (studentName === '') {
+                showAlert('Please, enter your name.');
+                return;
+            }
+
+            let score = 0;
+            const userAnswers = [];
+
+            // Loop through all questions to check answers
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`);
+                
+                if (!selectedOption) {
+                    showAlert(`Please, answer question ${i}.`);
+                    return; // Stop if a question is unanswered
+                }
+                
+                userAnswers.push(selectedOption.value);
+                if (selectedOption.value === correctAnswers[i - 1]) {
+                    score++;
+                }
+            }
+            
+            finalScore = score; // Store score for PDF generation
+
+            // Display the results
+            resultTitle.textContent = `${studentName}'s Result`;
+            resultScore.textContent = `${score} / ${totalQuestions}`;
+            
+            let message = '';
+            const percentage = (score / totalQuestions) * 100;
+            if (percentage >= 70) {
+                message = 'Excellent work!';
+                resultScore.className = 'text-5xl font-bold mb-2 text-green-600';
+            } else if (percentage >= 50) {
+                message = 'Good job, keep studying!';
+                resultScore.className = 'text-5xl font-bold mb-2 text-yellow-500';
+            } else {
+                message = 'You can do better, don\'t give up!';
+                resultScore.className = 'text-5xl font-bold mb-2 text-red-600';
+            }
+            resultMessage.textContent = message;
+            
+            quizForm.classList.add('hidden'); // Hide the form
+            resultContainer.classList.remove('hidden'); // Show the results
+            window.scrollTo(0, document.body.scrollHeight); // Scroll to bottom
+        });
+
+        // Event listener for the PDF button
+        pdfButton.addEventListener('click', () => {
+            generatePDF(studentName, finalScore);
+        });
+
+        // Function to generate the PDF certificate
+        function generatePDF(name, score) {
+            const doc = new jsPDF();
+            const date = new Date().toLocaleDateString('en-US');
+
+            // Set document properties
+            doc.setProperties({
+                title: `Certificate - ${name}`,
+                subject: 'Computing Test Result',
+                author: 'Passaporte Edu',
+            });
+
+            // Add content to the PDF
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(22);
+            doc.setTextColor(37, 99, 235); // Blue color
+            doc.text('Passaporte Edu', 105, 30, { align: 'center' });
+
+            doc.setFontSize(18);
+            doc.setTextColor(0, 0, 0); // Black color
+            doc.text('Computing Test - Certificate', 105, 50, { align: 'center' });
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(12);
+            doc.text('This certificate is awarded to:', 105, 97, { align: 'center' });
+
+            doc.setFontSize(26);
+            doc.setFont('helvetica', 'bold');
+            doc.text(name, 105, 120, { align: 'center' });
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(12);
+            doc.text('For completing the Computing Test with the following score:', 105, 157, { align: 'center' });
+
+            doc.setFontSize(40);
+            doc.setFont('helvetica', 'bold');
+            doc.text(`${score} / ${totalQuestions}`, 105, 185, { align: 'center' });
+
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Date: ${date}`, 105, 220, { align: 'center' });
+
+            // Save the PDF
+            doc.save(`Certificate_Passaporte_Edu_${name.replace(/ /g, '_')}.pdf`);
+        }
+
+    </script>
+
+</body>
+</html>
